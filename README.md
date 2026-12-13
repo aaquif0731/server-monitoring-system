@@ -1,155 +1,568 @@
 <div align="center">
 
-# Server Monitoring System
+<img src="./monitoring-banner.svg" width="100%" alt="Server Monitoring System"/>
 
-**A local-first dashboard for real host metrics, public website availability and incident history.**
+<br/>
 
-Built by **Md Aaquif Ansari** · [GitHub](https://github.com/aaquif0731)
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=19&duration=3000&pause=1000&color=60A5FA&center=true&vCenter=true&width=650&lines=Real-Time+Infrastructure+Monitoring;Website+Availability+and+Performance;Intelligent+Incident+Tracking;Built+for+Visibility+and+Reliability" alt="Animated introduction"/>
+
+<br/>
+
+![Node.js](https://img.shields.io/badge/Node.js-24_LTS-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5-000000?style=for-the-badge&logo=express&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socket.io&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+
+<br/>
+
+[![Quick Start](https://img.shields.io/badge/QUICK_START-2563EB?style=for-the-badge&logo=rocket&logoColor=white)](#quick-start)
+[![Architecture](https://img.shields.io/badge/ARCHITECTURE-172554?style=for-the-badge)](#system-architecture)
+[![Documentation](https://img.shields.io/badge/DOCUMENTATION-18181B?style=for-the-badge&logo=readthedocs&logoColor=white)](./docs/TECHNICAL-GUIDE.md)
+
+**Designed and developed by Md Aaquif Ansari**
+
+[Portfolio](https://aaquif0731.github.io) · [GitHub](https://github.com/aaquif0731) · [LinkedIn](https://www.linkedin.com/in/mdaaquifansari/)
 
 </div>
 
 ---
 
-## Introduction
+## Overview
 
-Server Monitoring System is a portfolio project demonstrating full-stack monitoring fundamentals with Node.js, Express, SQLite and Socket.IO. It runs on your own machine, collects operating system metrics from that host, and monitors explicitly configured public HTTP/HTTPS endpoints. Website checks never imply access to a remote server's CPU, memory or disk.
+### Infrastructure visibility, simplified.
 
-## Features
+Server Monitoring System is a local-first, full-stack observability application designed to transform operating system metrics and website availability into meaningful operational insights.
 
-- Live CPU, memory, disk, uptime and network details for the local host.
-- Public website checks with status, latency, consecutive failures and TLS expiry when supported.
-- Persistent SQLite history, service configuration, incidents, alerts and searchable logs.
-- Socket.IO updates, CPU and memory charts, time filters and a compact mobile layout.
-- Threshold notifications, acknowledgement, automatic incident creation and recovery.
-- Read-only service status view that does not reveal local host metrics.
-- Dark and light themes, configurable thresholds, polling and retention.
-- Localhost-only development binding and optional Docker deployment.
+The platform combines real-time telemetry, historical analytics, persistent storage, automated incident tracking and a responsive monitoring interface within a unified application.
 
-## Technology
+Built as a hands-on software engineering project, it demonstrates the practical integration of backend services, database architecture, real-time communication and frontend visualization.
 
-HTML5 · CSS3 · JavaScript · Node.js · Express 5 · SQLite (`node:sqlite`) · Socket.IO · Chart.js · systeminformation · Docker
+> Real measurements. Persistent history. Actionable insights.
 
-## Architecture
+---
+
+## Key Features
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Real-Time System Monitoring
+
+Monitor CPU utilization, memory consumption, disk usage, network statistics and system uptime directly from the host machine.
+
+</td>
+<td width="50%" valign="top">
+
+### Website Availability
+
+Track HTTP/HTTPS availability, response latency, consecutive failures and TLS certificate expiry for authorized public endpoints.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Historical Analytics
+
+Explore recorded performance metrics, availability history and operational trends through interactive charts and configurable time filters.
+
+</td>
+<td width="50%" valign="top">
+
+### Incident Management
+
+Automatically detect repeated service failures, record incidents and resolve them following successful recovery checks.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Alerts and Notifications
+
+Configure monitoring thresholds, acknowledge alerts and review operational events through a centralized interface.
+
+</td>
+<td width="50%" valign="top">
+
+### Persistent Storage
+
+Store system metrics, service configurations, incidents, alerts and logs in SQLite with configurable data retention.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Live Communication
+
+Receive monitoring updates through Socket.IO without manually refreshing the dashboard.
+
+</td>
+<td width="50%" valign="top">
+
+### Modern User Experience
+
+Responsive layouts, dark and light themes, configurable preferences and a dedicated read-only service status view.
+
+</td>
+</tr>
+</table>
+
+---
+
+## Application Modules
+
+| Module | Functionality |
+|:---|:---|
+| Overview | Centralized infrastructure and service summary |
+| Server Monitoring | CPU, RAM, disk, network and uptime |
+| Website Monitoring | Availability, response time and TLS |
+| Network Performance | Network measurements and service latency |
+| Analytics | Historical metrics and performance trends |
+| Incidents | Failure detection and recovery history |
+| Alerts | Threshold events and acknowledgement |
+| Logs | Searchable operational history and CSV export |
+| Status Page | Read-only service availability |
+| Settings | Monitoring intervals, thresholds and retention |
+
+---
+
+## Technology Stack
+
+<div align="center">
+
+### Frontend
+
+<img src="https://skillicons.dev/icons?i=html,css,js&theme=dark" alt="Frontend technologies"/>
+
+### Backend
+
+<img src="https://skillicons.dev/icons?i=nodejs,express,sqlite&theme=dark" alt="Backend technologies"/>
+
+### Development and Deployment
+
+<img src="https://skillicons.dev/icons?i=docker,git,github,vscode&theme=dark" alt="Development tools"/>
+
+</div>
+
+| Technology | Purpose |
+|:---|:---|
+| Node.js | JavaScript runtime |
+| Express 5 | REST API and HTTP server |
+| SQLite | Persistent local database |
+| Socket.IO | Real-time event communication |
+| Chart.js | Interactive data visualization |
+| systeminformation | Operating system telemetry |
+| HTML, CSS, JavaScript | Responsive dashboard interface |
+| Docker | Optional containerized execution |
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A["Monitoring Dashboard"]
+    B["Express HTTP Server"]
+    C["REST API"]
+    D["Socket.IO"]
+    E["Monitoring Engine"]
+    F["Host Metrics Collector"]
+    G["Website Health Checker"]
+    H["TLS Certificate Inspector"]
+    I[("SQLite Database")]
+    J["Incident and Alert Management"]
+
+    A <-->|HTTP Requests| B
+    A <-->|Live Updates| D
+    B --> C
+    C --> E
+    C --> I
+    E --> F
+    E --> G
+    E --> H
+    E --> J
+    E --> I
+    E --> D
+    J --> I
+
+    style A fill:#172554,color:#ffffff,stroke:#60a5fa
+    style E fill:#172554,color:#ffffff,stroke:#60a5fa
+    style I fill:#164e63,color:#ffffff,stroke:#22d3ee
+```
+
+### Monitoring lifecycle
 
 ```mermaid
 flowchart LR
-  Browser[Dashboard HTML / CSS / JS] <-->|REST + Socket.IO| Express[Express API]
-  Express --> Monitor[Monitoring service]
-  Monitor --> SI[systeminformation]
-  Monitor --> HTTP[Public website checks]
-  Monitor --> SQLite[(SQLite database)]
-  Express --> SQLite
+    A[Collect Metrics] --> B[Process Results]
+    B --> C[Persist Data]
+    C --> D[Evaluate Thresholds]
+    D --> E[Update Dashboard]
+    D --> F[Record Alerts]
 ```
 
-## Folder structure
+The application collects real host measurements and authorized website health results, stores them locally and communicates updates to connected dashboard clients.
 
-```text
-public/                 Browser app, styles and scripts
-src/config.js           Runtime configuration
-src/database/           SQLite initialization and schema
-src/routes.js            REST endpoints
-src/services/            Host, website, TLS and monitoring services
-src/utils/               Safe log helper
-tests/                   Node test runner checks
-docs/                    Beginner technical guide
-server.js                HTTP and Socket.IO entry point
+---
+
+## Engineering Highlights
+
+| Engineering area | Implementation |
+|:---|:---|
+| Real-time systems | Socket.IO event-driven updates |
+| Backend development | Modular Express routes and services |
+| Database engineering | SQLite tables, indexes and WAL mode |
+| Data lifecycle | Configurable historical retention |
+| Reliability | Health endpoint and graceful shutdown |
+| Incident detection | Consecutive-failure tracking and recovery |
+| Security | Loopback binding and public endpoint validation |
+| Portability | Optional Docker container and macOS launcher |
+| Testing | Automated checks using Node.js test runner |
+
+---
+
+## Quick Start
+
+### Prerequisites
+
+- Node.js 24 LTS recommended
+- npm 10 or newer
+- Git
+
+### 01 — Clone the repository
+
+```bash
+git clone https://github.com/aaquif0731/server-monitoring-system.git
+cd server-monitoring-system
 ```
 
-## Requirements and installation
+### 02 — Install dependencies
 
-- Node.js 24 LTS recommended (Node 22.13+ supports the built-in SQLite API).
-- npm 10+.
-
-```sh
+```bash
 npm install
+```
+
+### 03 — Start the application
+
+```bash
 npm start
 ```
 
-Copy `.env.example` to `.env` only when you want to override the defaults. On macOS, you can instead double-click **Start Server Monitoring.command** in Finder. It starts the local server, waits for `/api/health`, and opens the dashboard when ready. Keep its Terminal window open; press `Ctrl+C` there to stop the server cleanly.
+### 04 — Open the dashboard
 
-For a manual start, run `npm start` (or `node server.js`) and open **http://127.0.0.1:3000** after the terminal reports that the server is running. For development with restart on file changes, run `npm run dev`. The server binds to `127.0.0.1` by default. SQLite is created in `data/monitor.db`; startup and shutdown do not delete monitoring data.
+Open:
 
-The server reports a health URL after binding. Check it with `curl http://127.0.0.1:3000/api/health`; it returns HTTP 200 only when the database can be queried. Set `PORT` to use another port. SQLite lock waits are bounded to five seconds so a second process using the same database fails with a clear message instead of hanging indefinitely.
+**http://127.0.0.1:3000**
 
-### macOS startup troubleshooting
+Keep the terminal running while using the application.
 
-- **Port already in use:** stop the other monitoring server, or set a free `PORT` in `.env`, then launch again. The launcher reads the configured host and port.
-- **Database busy:** close any other Server Monitoring System process using the same `DB_PATH`. Do not remove the database or its `-wal`/`-shm` files while a server is running.
-- **ETIMEDOUT / `syscall: 'read'`:** preserve the complete terminal error and stack trace, verify the project folder and `data` directory are on an available local disk, then retry. The server now includes the full startup stack in its terminal message. This error was intermittent and its original source could not be confirmed from the available logs.
-- **Launcher says dependencies are missing:** run `npm install` from this project folder and double-click the launcher again.
-- **Browser did not open:** open the printed dashboard URL manually after `/api/health` responds successfully.
+> The application runs locally by default. The localhost address is available only on the machine running the server.
 
-Environment variables are optional: `HOST`, `PORT`, `DB_PATH`, `SYSTEM_INTERVAL`, `WEBSITE_INTERVAL`, and `RETENTION_DAYS`. The dashboard Settings page persists runtime preferences. Website-specific intervals and timeouts are saved per service.
+### macOS one-click launcher
 
-## API
+Double-click the following file in Finder:
 
-All endpoints are local and unauthenticated; keep the development listener on localhost.
+```text
+Start Server Monitoring.command
+```
 
-| Method | Route | Description |
-|---|---|---|
-| GET | `/api/health` | Process health |
-| GET | `/api/overview` | Latest host snapshot, services and alert summary |
-| GET | `/api/system` | Current host metrics |
-| GET/POST | `/api/services` | List or add a public HTTP service |
-| PATCH/DELETE | `/api/services/:id` | Edit, pause/resume or remove service |
-| POST | `/api/services/:id/check` | Run a manual health check |
-| GET | `/api/metrics?seconds=3600` | Stored host samples |
-| GET | `/api/analytics?seconds=86400` | Host, check and incident history |
-| GET | `/api/incidents`, `/api/alerts`, `/api/logs` | Operational history |
-| PATCH | `/api/alerts/:id/acknowledge` | Acknowledge an alert |
-| GET | `/api/logs.csv` | Export logs as CSV |
-| GET | `/api/status` | Public-safe service state summary |
-| GET/PUT | `/api/settings` | Read or update preferences |
+The launcher starts the server, waits for application readiness and opens the dashboard.
 
-Socket.IO events: `metrics:update`, `service:check`, `alert:new`, and the `connection:ready` acknowledgement.
+### Development mode
 
-## Database
+```bash
+npm run dev
+```
 
-SQLite initializes tables and indexes automatically on startup. `services` stores endpoint configuration; `system_metrics` stores serialized host samples plus indexed common values; `checks` stores each real website result; `incidents` track failure and resolution; `alerts` track threshold and state events; `logs` provide operational history; `app_settings` persists preferences. WAL mode supports concurrent dashboard reads and writes. Historical data is pruned using the configured retention period.
+### Run automated tests
 
-## Monitoring methodology
+```bash
+npm test
+```
 
-The host collector uses systeminformation and reports unsupported measurements as unavailable. CPU temperature depends on OS/hardware access and can be unsupported on macOS. Filesystem and network counters are those exposed by the local OS. Website availability is calculated from HTTP results actually written to SQLite. Incidents open after repeated failed checks and resolve automatically after success. The availability denominator is the number of recorded checks; a fresh service has insufficient history.
+### Health check
 
-## Security considerations
+```bash
+curl http://127.0.0.1:3000/api/health
+```
 
-- Default listener is loopback-only. Do not expose the unauthenticated admin API to the internet.
-- Service input accepts only HTTP/HTTPS on standard ports and screens resolved addresses against local/private ranges. Redirects are not followed.
-- Configure only endpoints you own or are authorized to monitor. Monitor checks consume network resources.
-- No credentials are required. Local SQLite records and `.env` are ignored by Git.
-- The status endpoint intentionally omits hostnames, machine identity and system metrics.
+The health endpoint verifies that the application can query its database.
 
-## Screenshots
+---
 
-Screenshots can be added here after running the app locally. No deployment or hosted URL is claimed.
+## Docker Deployment
 
-## Deployment
+Run the application in a local container:
 
-Optional local container:
-
-```sh
+```bash
 docker compose up --build -d
 ```
 
-The published port is bound to `127.0.0.1:3000`; Docker stores SQLite in a named volume. Stop with `docker compose down` (the volume remains). To remove stored data as well, use `docker compose down -v`.
+Stop the container:
 
-## Known limitations
+```bash
+docker compose down
+```
 
-- This is a single-user local tool without authentication or multi-host agent support.
-- Remote server resource metrics require a separate authorized agent, which is outside this implementation.
-- macOS may not expose CPU temperature; disk stats can vary by mount layout.
-- Checks use standard web ports, do not follow redirects, and only support publicly resolvable endpoints.
-- The `node:sqlite` API is built into modern Node versions; older runtimes need upgrading.
+The application remains bound to localhost, and SQLite data is stored in a persistent named volume.
 
-## Roadmap
+Docker host metrics may reflect the container environment rather than the underlying physical machine.
 
-- Optional authenticated remote agents and signed metric ingestion.
-- Better outage notifications through user-configured webhooks.
-- Per-service availability reports and maintenance windows.
-- Multi-user authentication and role-aware status page publishing.
+---
 
-## Developer
+## Project Structure
 
-**Md Aaquif Ansari** — B.Tech Computer Science and Engineering student. [GitHub profile](https://github.com/aaquif0731)
+```text
+server-monitoring-system/
+│
+├── public/
+│   ├── css/
+│   │   └── app.css
+│   ├── js/
+│   │   └── app.js
+│   └── index.html
+│
+├── src/
+│   ├── database/
+│   │   └── index.js
+│   ├── services/
+│   │   ├── monitor.js
+│   │   ├── system.js
+│   │   ├── website.js
+│   │   └── tls.js
+│   ├── utils/
+│   │   └── log.js
+│   ├── config.js
+│   └── routes.js
+│
+├── tests/
+│   └── core.test.js
+│
+├── docs/
+│   └── TECHNICAL-GUIDE.md
+│
+├── .env.example
+├── .gitignore
+├── Dockerfile
+├── docker-compose.yml
+├── package.json
+├── package-lock.json
+├── server.js
+├── Start Server Monitoring.command
+└── README.md
+```
 
-This is a personal portfolio project. No open-source license is included.
+---
+
+## Configuration
+
+Copy `.env.example` to `.env` when custom runtime configuration is required.
+
+| Variable | Purpose |
+|:---|:---|
+| `HOST` | Server binding address |
+| `PORT` | HTTP server port |
+| `DB_PATH` | SQLite database location |
+| `SYSTEM_INTERVAL` | Host metrics collection interval |
+| `WEBSITE_INTERVAL` | Website monitoring interval |
+| `RETENTION_DAYS` | Historical data retention |
+
+Runtime preferences can also be managed through the dashboard Settings page.
+
+---
+
+## API Reference
+
+<details>
+<summary><b>Expand REST API documentation</b></summary>
+
+<br/>
+
+| Method | Endpoint | Description |
+|:---|:---|:---|
+| GET | `/api/health` | Application health |
+| GET | `/api/overview` | Monitoring overview |
+| GET | `/api/system` | Host system metrics |
+| GET | `/api/services` | Monitored services |
+| POST | `/api/services` | Add a service |
+| PATCH | `/api/services/:id` | Update a service |
+| DELETE | `/api/services/:id` | Remove a service |
+| POST | `/api/services/:id/check` | Manual health check |
+| GET | `/api/metrics?seconds=3600` | Historical host metrics |
+| GET | `/api/analytics?seconds=86400` | Historical analytics |
+| GET | `/api/incidents` | Incident history |
+| GET | `/api/alerts` | Alert history |
+| PATCH | `/api/alerts/:id/acknowledge` | Acknowledge alert |
+| GET | `/api/logs` | Operational logs |
+| GET | `/api/logs.csv` | Export logs |
+| GET | `/api/status` | Read-only service status |
+| GET | `/api/settings` | Retrieve settings |
+| PUT | `/api/settings` | Update settings |
+
+</details>
+
+<details>
+<summary><b>Expand Socket.IO event documentation</b></summary>
+
+<br/>
+
+| Event | Purpose |
+|:---|:---|
+| `metrics:update` | Host metrics update |
+| `service:check` | Website check result |
+| `alert:new` | New monitoring alert |
+| `connection:ready` | Connection acknowledgement |
+
+</details>
+
+---
+
+## Database Design
+
+SQLite provides persistent storage for operational data.
+
+| Table | Responsibility |
+|:---|:---|
+| `services` | Monitored endpoint configuration |
+| `system_metrics` | Historical host measurements |
+| `checks` | Website availability results |
+| `incidents` | Service failure and recovery |
+| `alerts` | Monitoring events |
+| `logs` | Operational activity |
+| `app_settings` | Persistent application preferences |
+
+The database initializes automatically during startup. WAL mode supports concurrent dashboard reads and writes, while retention settings control historical storage growth.
+
+---
+
+## Security and Reliability
+
+The application is designed primarily for single-user local monitoring.
+
+- Loopback-only binding by default.
+- HTTP/HTTPS endpoint validation.
+- Screening of resolved addresses against private and local network ranges.
+- No automatic redirect following during website checks.
+- Local databases and environment files excluded from version control.
+- Bounded database lock waits.
+- Graceful application shutdown.
+- Read-only status endpoint that excludes local host metrics and machine identity.
+
+> **Important:** The administrative API is currently unauthenticated. Do not expose the application directly to the public internet. Public deployment requires additional authentication, authorization and security hardening.
+
+Only monitor endpoints that you own or are authorized to monitor.
+
+---
+
+## Monitoring Methodology
+
+<details>
+<summary><b>How measurements are collected</b></summary>
+
+<br/>
+
+Host measurements are collected using systeminformation and reflect the operating environment where the application is running.
+
+Website availability is calculated using recorded HTTP/HTTPS check results. Services with insufficient history cannot provide meaningful historical availability statistics.
+
+Incidents are opened following repeated failed checks and resolved following successful recovery.
+
+Unsupported operating system measurements are displayed as unavailable rather than fabricated.
+
+</details>
+
+<details>
+<summary><b>Startup troubleshooting</b></summary>
+
+<br/>
+
+- **Port already in use:** Stop the conflicting process or configure another port.
+- **Database busy:** Close other instances using the same database.
+- **Missing dependencies:** Run `npm install`.
+- **Connection refused:** Confirm that the Node.js server is running.
+- **ETIMEDOUT:** Preserve the terminal error and verify that the project and database are accessible on the local disk.
+- **Browser does not open:** Open the dashboard URL manually after the health endpoint responds.
+
+Do not delete SQLite database, WAL or SHM files while the application is running.
+
+</details>
+
+---
+
+## Current Limitations
+
+- Single-user local monitoring architecture.
+- No built-in multi-user authentication.
+- Remote CPU, RAM and disk monitoring requires an authorized remote agent.
+- CPU temperature availability depends on operating system and hardware support.
+- Website monitoring is limited to supported public HTTP/HTTPS endpoints.
+- No public hosted deployment is currently provided.
+
+---
+
+## Development Roadmap
+
+- [x] Real-time host monitoring
+- [x] Website availability monitoring
+- [x] Historical performance analytics
+- [x] SQLite persistence
+- [x] Incident tracking and recovery
+- [x] Threshold-based alerts
+- [x] Dark and light themes
+- [x] Responsive dashboard
+- [x] Local Docker configuration
+- [x] macOS startup launcher
+- [ ] Authenticated remote monitoring agents
+- [ ] Signed metric ingestion
+- [ ] Webhook notifications
+- [ ] Scheduled maintenance windows
+- [ ] Multi-user authentication
+- [ ] Role-based access control
+- [ ] Secure hosted demonstration
+
+---
+
+## About the Developer
+
+<div align="center">
+
+<img src="https://github.com/aaquif0731.png" width="100" alt="Developer profile"/>
+
+### Md Aaquif Ansari
+
+**Computer Science and Engineering Undergraduate**
+
+The Assam Royal Global University · Guwahati, India
+
+Exploring software engineering, full-stack development, backend infrastructure and intelligent systems through practical projects.
+
+[![Portfolio](https://img.shields.io/badge/PORTFOLIO-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://aaquif0731.github.io)
+[![GitHub](https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/aaquif0731)
+[![LinkedIn](https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mdaaquifansari/)
+[![Email](https://img.shields.io/badge/CONTACT-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:aaquif0731@gmail.com)
+
+</div>
+
+---
+
+## License
+
+This is a personal portfolio project. No open-source license has been granted.
+
+---
+
+<div align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=17&duration=3500&pause=1000&color=60A5FA&center=true&vCenter=true&width=600&lines=Engineering+for+Visibility.;Building+for+Reliability.;Learning+Through+Innovation." alt="Animated closing message"/>
+
+**Monitor. Analyze. Optimize.**
+
+<sub>Designed and developed by Md Aaquif Ansari</sub>
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:07111f,50:172554,100:2563eb&height=100&section=footer"/>
+
+</div>
