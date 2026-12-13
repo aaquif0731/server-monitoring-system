@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:020617,50:172554,100:2563eb&height=250&section=header&text=SERVER%20MONITORING&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Monitor.%20Analyze.%20Optimize.&descAlignY=58&descSize=20" alt="Server Monitoring System"/>
+<img src="./monitoring-banner.gif" width="100%" alt="Server Monitoring System"/>
 
 <br/>
 
