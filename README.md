@@ -1,7 +1,6 @@
 <div align="center">
 
-<img src="./monitoring-banner.gif" width="100%" alt="Server Monitoring System"/>
-
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:020617,50:172554,100:2563eb&height=250&section=header&text=SERVER%20MONITORING&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Monitor.%20Analyze.%20Optimize.&descAlignY=58&descSize=20" alt="Server Monitoring System"/>
 <br/>
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=19&duration=3000&pause=1000&color=60A5FA&center=true&vCenter=true&width=650&lines=Real-Time+Infrastructure+Monitoring;Website+Availability+and+Performance;Intelligent+Incident+Tracking;Built+for+Visibility+and+Reliability" alt="Animated introduction"/>
