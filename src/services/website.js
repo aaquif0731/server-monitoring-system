@@ -1,0 +1,36 @@
+const dns = require('node:dns').promises; const net=require('node:net'); const http=require('node:http'); const https=require('node:https'); const log=require('../utils/log');
+const MAX_CONCURRENT_CHECKS=8;
+function publicIp(ip){if(net.isIPv4(ip)){const [a,b,c]=ip.split('.').map(Number);return !(a===0||a===10||a===127||a>=224||a===169&&b===254||a===172&&b>=16&&b<=31||a===192&&b===168||a===192&&b===0||a===192&&b===2||a===198&&(b===18||b===19||b===51&&c===100)||a===203&&b===0&&c===113||a===100&&b>=64&&b<=127);}if(net.isIPv6(ip)){const x=ip.toLowerCase();if(x.startsWith('::ffff:'))return publicIp(x.slice(7));const first=parseInt(x.split(':')[0]||'0',16);return first>=0x2000&&first<=0x3fff&&!x.startsWith('2001:db8:')&&!x.startsWith('2002:');}return false;}
+async function lookupWithTimeout(hostname,timeoutMs){let timer;try{return await Promise.race([dns.lookup(hostname,{all:true}),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('DNS lookup timed out.')),timeoutMs);})]);}finally{clearTimeout(timer);}}
+async function resolveTarget(raw,timeoutMs=8000){const deadline=Date.now()+timeoutMs;const canonical=await validateTarget(raw,Math.max(1,deadline-Date.now()));const u=new URL(canonical);const addresses=net.isIP(u.hostname)?[{address:u.hostname}]:await lookupWithTimeout(u.hostname,Math.max(1,deadline-Date.now()));if(!addresses.length||addresses.some(x=>!publicIp(x.address)))throw new Error('Target DNS resolved to a private or reserved address.');return{url:u,address:addresses[0].address};}
+async function validateTarget(raw,timeoutMs=5000){let u;try{u=new URL(raw);}catch{throw Object.assign(new Error('Enter a valid URL.'),{status:400});}const expected=u.protocol==='https:'?443:80;if(!['http:','https:'].includes(u.protocol)||u.username||u.password||u.port&&+u.port!==expected)throw Object.assign(new Error('Only public HTTP/HTTPS URLs on standard ports are allowed.'),{status:400});if(u.hostname==='localhost'||u.hostname.endsWith('.local'))throw Object.assign(new Error('Local network targets are not allowed.'),{status:400});let addresses;try{addresses=net.isIP(u.hostname)?[{address:u.hostname}]:await lookupWithTimeout(u.hostname,timeoutMs);}catch(e){throw Object.assign(new Error(e.message==='DNS lookup timed out.'?e.message:'The target hostname could not be resolved.'),{status:400});}if(!addresses.length||addresses.some(x=>!publicIp(x.address)))throw Object.assign(new Error('Private or local network targets are not allowed.'),{status:400});return u.toString();}
+function pinnedLookup(address,family){return(host,options,callback)=>{if(options?.all)return callback(null,[{address,family}]);callback(null,address,family);};}
+function requestPinned(target,timeout){return new Promise((resolve,reject)=>{const {url,address}=target,u=url,agent=u.protocol==='https:'?https:http;const family=net.isIPv4(address)?4:6;const req=agent.request(u,{method:'GET',headers:{'User-Agent':'ServerMonitoringSystem/1.0','Connection':'close'},lookup:pinnedLookup(address,family)},res=>{const code=res.statusCode;let sslDays=null;if(u.protocol==='https:'){const cert=res.socket.getPeerCertificate();if(cert.valid_to){const days=Math.ceil((new Date(cert.valid_to)-Date.now())/86400000);if(Number.isFinite(days))sslDays=Math.max(0,days);}}clearTimeout(timer);res.destroy();resolve({statusCode:code,sslDays});});const timer=setTimeout(()=>req.destroy(new Error('Request timed out')),timeout);req.on('error',e=>{clearTimeout(timer);reject(e)});req.end();});}
+function recordServiceCheck(db,svc,{statusCode,responseMs,online,error=null,sslDays=null},io,recordedAt=new Date().toISOString()){
+  db.prepare('INSERT INTO checks(service_id,recorded_at,status_code,response_ms,online,error,ssl_days) VALUES(?,?,?,?,?,?,?)').run(svc.id,recordedAt,statusCode,responseMs,online?1:0,error,sslDays);
+  const previous=db.prepare('SELECT online FROM checks WHERE service_id=? ORDER BY id DESC LIMIT 1 OFFSET 1').get(svc.id);
+  const cfg=Object.fromEntries(db.prepare('SELECT key,value FROM app_settings').all().map(x=>[x.key,x.value]));
+  const alert=(type,severity,message,fingerprint)=>{if(db.prepare('SELECT id FROM alerts WHERE fingerprint=? AND created_at>?').get(fingerprint,new Date(Date.now()-15*60e3).toISOString()))return;db.prepare('INSERT INTO alerts(type,severity,message,created_at,fingerprint) VALUES(?,?,?,?,?)').run(type,severity,message,recordedAt,fingerprint);log(db,severity==='critical'?'error':'warning','alert',message);io.emit('alert:new',{type,severity,message,createdAt:recordedAt});};
+  if(!online){
+    alert('website','critical',`${svc.name} is unavailable${error?`: ${error}`:''}`,`website-down:${svc.id}`);
+    const threshold=Math.min(10,Math.max(1,Number(cfg.failureThreshold)||2));
+    const recent=db.prepare('SELECT online FROM checks WHERE service_id=? ORDER BY id DESC LIMIT ?').all(svc.id,threshold);
+    if(recent.length>=threshold&&recent.every(x=>x.online===0)&&!db.prepare('SELECT id FROM incidents WHERE service_id=? AND resolved_at IS NULL').get(svc.id)){
+      db.prepare('INSERT INTO incidents(service_id,title,severity,description,started_at) VALUES(?,?,?,?,?)').run(svc.id,`${svc.name} is unavailable`,'critical',error||`HTTP ${statusCode}`,recordedAt);
+      log(db,'error','incident',`${svc.name} is unavailable`);
+    }
+  }else{
+    db.prepare('UPDATE incidents SET resolved_at=? WHERE service_id=? AND resolved_at IS NULL').run(recordedAt,svc.id);
+    if(previous&&previous.online===0)log(db,'info','service-status',`${svc.name} recovered`);
+    if(responseMs>Number(cfg.latencyWarning||2000))alert('latency','warning',`${svc.name} response time is ${Math.round(responseMs)} ms`,`latency:${svc.id}`);
+    if(sslDays!==null&&sslDays<=Number(cfg.sslWarningDays||14))alert('ssl',sslDays<=3?'critical':'warning',`${svc.name} TLS certificate expires in ${sslDays} days`,`ssl:${svc.id}`);
+  }
+  if(previous&&previous.online!==Number(online))log(db,online?'info':'warning','service-status',`${svc.name} is ${online?'operational':'offline'}`);
+  const result={serviceId:svc.id,statusCode,responseMs,online,lastChecked:recordedAt,error,sslDays};io.emit('service:check',result);return result;
+}
+async function performServiceCheck(db,svc,io){const start=Date.now();let statusCode=null,error=null,sslDays=null,target=null;try{target=await resolveTarget(svc.url,svc.timeout_ms);const remaining=svc.timeout_ms-(Date.now()-start);if(remaining<=0)throw new Error('Request timed out.');const response=await requestPinned(target,remaining);statusCode=response.statusCode;sslDays=response.sslDays;}catch(e){error=e.message;if(target?.url.protocol==='https:'&&sslDays===null){const {getCertificateDays}=require('./tls');sslDays=await getCertificateDays(target.url.href,target.address);}}
+  const online=statusCode!==null&&statusCode>=200&&statusCode<400;return recordServiceCheck(db,svc,{statusCode,responseMs:Date.now()-start,online,error,sslDays},io);
+}
+const activeChecks=new Set();
+function checkService(db,svc,io){if(activeChecks.has(svc.id))return Promise.resolve({skipped:true,reason:'already-running'});if(activeChecks.size>=MAX_CONCURRENT_CHECKS)return Promise.resolve({skipped:true,reason:'capacity'});activeChecks.add(svc.id);return performServiceCheck(db,svc,io).finally(()=>activeChecks.delete(svc.id));}
+module.exports={validateTarget,checkService,pinnedLookup,recordServiceCheck};

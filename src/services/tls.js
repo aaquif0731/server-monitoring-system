@@ -1,0 +1,3 @@
+const tls=require('node:tls');const net=require('node:net');
+function getCertificateDays(url,address){return new Promise(resolve=>{try{const u=new URL(url);const family=net.isIPv4(address)?4:6;const lookup=(host,opts,cb)=>opts?.all?cb(null,[{address,family}]):cb(null,address,family);const socket=tls.connect({host:u.hostname,port:443,servername:u.hostname,rejectUnauthorized:false,timeout:2500,lookup},()=>{try{const cert=socket.getPeerCertificate();resolve(cert.valid_to?Math.max(0,Math.ceil((new Date(cert.valid_to)-Date.now())/86400000)):null);}catch{resolve(null);}socket.end();});socket.on('error',()=>resolve(null));socket.on('timeout',()=>{socket.destroy();resolve(null);});}catch{resolve(null);}});}
+module.exports={getCertificateDays};
